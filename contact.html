@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Demo — Celestial Zodiac</title>
+  <meta
+    name="description"
+    content="Front-end demo contact form for Celestial Zodiac. Validates inputs locally without submitting or storing personal data."
+  >
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">&#9790;</span>
+        <span>Celestial Zodiac</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" data-primary-nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="zodiac.html">Zodiac Calculator</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <div class="page-intro">
+        <p class="eyebrow">
+          <span aria-hidden="true">&#10022;</span>
+          <span>Front-End Demonstration</span>
+        </p>
+        <h1>Contact Form Demo</h1>
+        <p class="muted">
+          Use this form to preview accessible client-side validation and confirmation messaging. It is
+          a static demonstration only and does not send, collect, or retain any information.
+        </p>
+      </div>
+
+      <div class="two-col-layout">
+        <section class="card" aria-labelledby="contact-form-heading">
+          <div class="demo-notice">
+            <span class="demo-badge">Demo Only</span>
+            <p>
+              This form is a front-end demonstration. Submitting it runs local validation only—no
+              network request is made and no data is stored.
+            </p>
+          </div>
+
+          <h2 id="contact-form-heading">Send a Demo Note</h2>
+
+          <form class="form-stack" data-contact-form novalidate>
+            <div class="form-field">
+              <label for="contact-name">
+                Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="off"
+                required
+                aria-describedby="contact-name-error"
+              >
+              <p id="contact-name-error" class="field-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">
+                Email <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="off"
+                required
+                aria-describedby="contact-email-error"
+              >
+              <p id="contact-email-error" class="field-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">
+                Message <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                aria-describedby="contact-message-error"
+              ></textarea>
+              <p id="contact-message-error" class="field-error"></p>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Preview Demo Confirmation</button>
+            </div>
+          </form>
+
+          <div
+            id="contact-feedback"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+        </section>
+
+        <aside class="card-muted" aria-labelledby="demo-privacy-heading">
+          <h2 id="demo-privacy-heading">Privacy Guarantees</h2>
+          <ul class="info-list">
+            <li>Default form submission is intercepted in JavaScript so the page never posts to a server.</li>
+            <li>No <code>fetch</code>, XHR, external endpoints, cookies, or browser storage APIs are used.</li>
+            <li>All form fields are cleared immediately after the local confirmation appears.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Celestial Zodiac &mdash; Crafted for entertainment and personal reflection only.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="zodiac.html">Zodiac Calculator</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zodiac Calculator — Celestial Zodiac</title>
+  <meta
+    name="description"
+    content="Calculate your Western tropical sun sign locally in your browser from your birth month and day. For entertainment only."
+  >
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">&#9790;</span>
+        <span>Celestial Zodiac</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" data-primary-nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="zodiac.html" aria-current="page">Zodiac Calculator</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <div class="page-intro">
+        <p class="eyebrow">
+          <span aria-hidden="true">&#10022;</span>
+          <span>Local Browser Calculation</span>
+        </p>
+        <h1>Western Sun-Sign Calculator</h1>
+        <p class="muted">
+          Select your date of birth to reveal your traditional Western tropical sun sign. Only your
+          month and day are used, and the calculation runs entirely inside your browser without
+          sending or saving anything.
+        </p>
+      </div>
+
+      <div class="two-col-layout">
+        <section class="card" aria-labelledby="calculator-heading">
+          <h2 id="calculator-heading">Enter Your Date of Birth</h2>
+
+          <form class="form-stack" data-zodiac-form novalidate>
+            <div class="form-field">
+              <label for="birth-date">
+                Date of birth <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <p id="birth-date-hint" class="field-hint">
+                Pick a calendar date (including leap days like February 29). Birth time and birthplace
+                are not needed.
+              </p>
+              <input
+                id="birth-date"
+                name="birthDate"
+                type="date"
+                required
+                aria-describedby="birth-date-hint birth-date-error"
+              >
+              <p id="birth-date-error" class="field-error"></p>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Calculate Sun Sign</button>
+            </div>
+          </form>
+
+          <div
+            id="zodiac-status"
+            class="status-banner"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+
+          <section id="zodiac-result" class="result-panel" aria-labelledby="result-sign-name" hidden>
+            <div class="result-header">
+              <h3 class="result-sign">
+                <span id="result-symbol" aria-hidden="true"></span>
+                <span id="result-sign-name"></span>
+              </h3>
+              <span id="result-date-range" class="result-range"></span>
+            </div>
+            <p id="result-description"></p>
+          </section>
+
+          <div class="disclaimer-box disclaimer-box--spaced">
+            <p>
+              <span class="disclaimer-title">Entertainment disclaimer:</span>
+              Zodiac signs and descriptions are provided for entertainment and personal reflection only.
+              They are not scientific, medical, financial, legal, or professional advice, and should not
+              be used to make important decisions.
+            </p>
+          </div>
+        </section>
+
+        <aside class="card-muted" aria-labelledby="privacy-notes-heading">
+          <h2 id="privacy-notes-heading">How This Calculator Works</h2>
+          <ul class="info-list">
+            <li>Matches your selected month and day against the standard Western tropical date ranges.</li>
+            <li>Handles leap-day births (February 29) and boundary dates without timezone shifts.</li>
+            <li>Runs 100% locally in JavaScript—your date is never transmitted, logged, or stored.</li>
+            <li>Presents short folklore descriptions intended solely for enjoyment.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Celestial Zodiac &mdash; Crafted for entertainment and personal reflection only.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="zodiac.html">Zodiac Calculator</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
